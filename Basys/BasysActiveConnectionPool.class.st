@@ -8,24 +8,25 @@ It allows to avoid lazy connection opening and perform the slow open logic in re
 Also it is useful for testing of #open logic without sending any real data for processing
 "
 Class {
-	#name : #BasysActiveConnectionPool,
-	#superclass : #BasysConnectionPool,
-	#category : #Basys
+	#name : 'BasysActiveConnectionPool',
+	#superclass : 'BasysConnectionPool',
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysActiveConnectionPool >> isActive [ 
 	^true
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysActiveConnectionPool >> nextFreeConnectionOrNil [ 
 	^super nextFreeConnectionOrNil ifNil: [ 
 		connections size < remotePeer maxConnections ifTrue: [ self addNewConnection ]		
 	]
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysActiveConnectionPool >> openNewConnection [
 	"This method forcibly opens new connection and pools it in opened state.
 	It allows to avoid lazy connection opening and perform the slow open logic in required time.

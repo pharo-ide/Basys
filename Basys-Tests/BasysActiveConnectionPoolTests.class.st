@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysActiveConnectionPoolTests,
-	#superclass : #BasysOpenedConnectionPoolTestCase,
-	#category : #'Basys-Tests'
+	#name : 'BasysActiveConnectionPoolTests',
+	#superclass : 'BasysOpenedConnectionPoolTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysActiveConnectionPoolTests >> createConnectionPool [
 	^BasysActiveConnectionPool of: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testAllowsToWaitOpenedConnectionWhenItFailsWithTimeout [
 	| connection done syncSemaphore |
 	syncSemaphore := Semaphore new.
@@ -26,7 +27,7 @@ BasysActiveConnectionPoolTests >> testAllowsToWaitOpenedConnectionWhenItFailsWit
 	done should be: true.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenAllBusyButMoreConnectionsAreAllowed [
 
 	| busyConnection newConnection |
@@ -40,7 +41,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenAllBusyButMoreConn
 	connectionPool should haveSize: 2
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenItNeedsToOpenNewOne [
 
 	connectionPool openNewConnection.
@@ -49,7 +50,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenItNeedsToOpenNewOn
 	remotePeer should receive newConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenItNeedsToWaitOpenedOneButNothingExists [
 	| connection |
 	connection := Mock new.
@@ -60,7 +61,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenItNeedsToWaitOpene
 	connection should receive beOpened.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenMaxLimitIsIncreasedDuringAllocationWait [
 	| connection allocated process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -77,7 +78,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenMaxLimitIsIncrease
 	allocated should beReturnedFrom: [ remotePeer newConnection ].
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenNothingExists [
 
 	| connection |
@@ -87,7 +88,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenNothingExists [
 	connectionPool should haveSize: 1
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenWaitingCompletesWithRemovalOfClosedConnection [
 	| connection allocated process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -103,7 +104,7 @@ BasysActiveConnectionPoolTests >> testCreatesNewConnectionWhenWaitingCompletesWi
 	allocated should beReturnedFrom: [ remotePeer newConnection ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testDoesNotKeepNewOpenedConnectionWhenOpenFails [
 
 	| newConnection openError |
@@ -117,7 +118,7 @@ BasysActiveConnectionPoolTests >> testDoesNotKeepNewOpenedConnectionWhenOpenFail
 	newConnection should receive close
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testImmediatelyAllocatesManuallyOpenedConnectionWhenItWaitsAllBusyOnes [
 	| connection allocated |
 	remotePeer stub maxConnections willReturn: 1.
@@ -134,19 +135,19 @@ BasysActiveConnectionPoolTests >> testImmediatelyAllocatesManuallyOpenedConnecti
 	remotePeer should receive newConnection once
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testIsActive [ 
 
 	connectionPool should be isActive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testIsNotPassive [ 
 
 	connectionPool should not be isPassive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testLeavesNewOpenedConnectionInFreeState [
 
 	| newConnection |
@@ -160,7 +161,7 @@ BasysActiveConnectionPoolTests >> testLeavesNewOpenedConnectionInFreeState [
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysActiveConnectionPoolTests >> testOpensNewConnectionInBusyState [
 
 	| newConnection |

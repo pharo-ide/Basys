@@ -31,16 +31,17 @@ Internal Representation and Key Implementation Points.
 	waitingDataTimeout:		<Duration>
 "
 Class {
-	#name : #BasysNetworkExample,
-	#superclass : #BasysNetwork,
+	#name : 'BasysNetworkExample',
+	#superclass : 'BasysNetwork',
 	#instVars : [
 		'waitingDataTimeout',
 		'lastReceivedString'
 	],
-	#category : #'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetworkExample >> identifyLocalPeerOn: aConnection [
 	"This example implementation identifies peers by a port number of server. 
 	On local and remote side all connections belong to peer with same server port.
@@ -49,19 +50,19 @@ BasysNetworkExample >> identifyLocalPeerOn: aConnection [
 	^aConnection remotePeer address port
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysNetworkExample >> initialize [
 	super initialize.
 	
 	waitingDataTimeout := 100 milliSeconds
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetworkExample >> lastReceivedString [
 	^lastReceivedString
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetworkExample >> process: aString receivedFrom: aRemotePeer [ 
 	"Transcript show: 'new data received: ', anObject printString; cr." 
 	lastReceivedString := aString.
@@ -70,7 +71,7 @@ BasysNetworkExample >> process: aString receivedFrom: aRemotePeer [
 	]
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetworkExample >> receiveObjectBy: aBasysConnection [
 	| stream |
 	
@@ -80,7 +81,7 @@ BasysNetworkExample >> receiveObjectBy: aBasysConnection [
 	^stream nextLine
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetworkExample >> sendObject: aString by: aBasysConnection [
 	| stream |
 	
@@ -91,12 +92,12 @@ BasysNetworkExample >> sendObject: aString by: aBasysConnection [
 	"Transcript show: 'new data sent: ', aString printString ; cr"
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetworkExample >> waitingDataTimeout [
 	^ waitingDataTimeout
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetworkExample >> waitingDataTimeout: anObject [
 	waitingDataTimeout := anObject
 ]

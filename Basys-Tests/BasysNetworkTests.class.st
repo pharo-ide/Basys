@@ -1,20 +1,21 @@
 Class {
-	#name : #BasysNetworkTests,
-	#superclass : #TestCase,
+	#name : 'BasysNetworkTests',
+	#superclass : 'TestCase',
 	#instVars : [
 		'network'
 	],
-	#category : 'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysNetworkTests >> setUp [
 	super setUp.
 	
 	network := BasysNetwork new.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testAddingNewRemotePeer [
 
 	| remotePeer |
@@ -26,7 +27,7 @@ BasysNetworkTests >> testAddingNewRemotePeer [
 	network remotePeers should include: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testClosing [
 
 	| peer1 peer2 |
@@ -40,7 +41,7 @@ BasysNetworkTests >> testClosing [
 	peer2 should receive close.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testClosingConnections [
 
 	| peer1 peer2 |
@@ -54,7 +55,7 @@ BasysNetworkTests >> testClosingConnections [
 	peer2 should receive closeConnections.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testConnectionCount [
 
 	| remotePeer1 remotePeer2 |
@@ -68,13 +69,13 @@ BasysNetworkTests >> testConnectionCount [
 	network connectionCount should be: 7
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testConnectionCountWhenNoRemotePeers [
 
 	network connectionCount should be: 0
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testCreatingNewLocalPeer [
 
 	| connection |
@@ -84,7 +85,7 @@ BasysNetworkTests >> testCreatingNewLocalPeer [
 	connection network should be: network
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testCreatingNewRemotePeer [
 
 	| connection |
@@ -94,7 +95,7 @@ BasysNetworkTests >> testCreatingNewRemotePeer [
 	connection network should be: network
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testGettingExistingRemotePeerAtAddress [
 
 	| existedPeer remotePeer |
@@ -106,7 +107,7 @@ BasysNetworkTests >> testGettingExistingRemotePeerAtAddress [
 	remotePeer should be: existedPeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testGettingNewRemotePeerAtAddress [
 
 	| existingPeer remotePeer |
@@ -121,21 +122,21 @@ BasysNetworkTests >> testGettingNewRemotePeerAtAddress [
 	network remotePeers should include: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testHasDefaultConnectionTimeoutByDefault [
 
 	network connectionTimeout should equal: BasysNetwork connectionTimeout.
 	BasysNetwork connectionTimeout should not be: nil
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testHasDefaultMaxConnectionsByDefault [
 
 	network maxConnectionsPerPeer should equal: BasysNetwork maxConnectionsPerPeer.
 	BasysNetwork maxConnectionsPerPeer should not be: nil
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testHasEmptyRemotePeersByDefault [
 	
 	| actual |
@@ -144,7 +145,7 @@ BasysNetworkTests >> testHasEmptyRemotePeersByDefault [
 	actual should be isEmpty
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testHasLocalPeerByDefault [
 	
 	| actual |
@@ -154,7 +155,7 @@ BasysNetworkTests >> testHasLocalPeerByDefault [
 	actual network should be: network
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingActiveRemotePeerShouldConvertRegisteredPeerToBecomeActive [
 
 	| registeredPeer newActivePeer |
@@ -170,7 +171,7 @@ BasysNetworkTests >> testIdentifyingActiveRemotePeerShouldConvertRegisteredPeerT
 	registeredPeer address should be: #address
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingPassiveRemotePeerShouldNotChangeRegisteredPeer [
 
 	| registeredPeer newPassivePeer |
@@ -184,7 +185,7 @@ BasysNetworkTests >> testIdentifyingPassiveRemotePeerShouldNotChangeRegisteredPe
 	registeredPeer should not be isActive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingRemotePeerShouldConvertItIntoRegisteredPeer [
 
 	| registeredPeer newPeer |
@@ -199,7 +200,7 @@ BasysNetworkTests >> testIdentifyingRemotePeerShouldConvertItIntoRegisteredPeer 
 	newPeer should be: registeredPeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingRemotePeerShouldMigrateAllConnectionsIntoRegisteredPeer [
 
 	| registeredPeer newPeer newPeerConnections |
@@ -215,7 +216,7 @@ BasysNetworkTests >> testIdentifyingRemotePeerShouldMigrateAllConnectionsIntoReg
 	newPeerConnections should receive migrateConnectionsInto: registeredPeer connectionPool
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingRemotePeerWhenItWasAlreadyRegisteredShouldRemoveItFromNetwork [
 
 	| registeredPeer newPeer |
@@ -230,7 +231,7 @@ BasysNetworkTests >> testIdentifyingRemotePeerWhenItWasAlreadyRegisteredShouldRe
 	network remotePeers should equal: { registeredPeer }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingRemotePeerWhenItWasNotYetRegistered [
 
 	| remotePeer |
@@ -241,7 +242,7 @@ BasysNetworkTests >> testIdentifyingRemotePeerWhenItWasNotYetRegistered [
 	remotePeer id should be: #peerId 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testIdentifyingRemotePeerWhenRegisteredPeerDoesNotAllowMoreConnections [
 
 	| registeredPeer newPeer newPeerConnections |
@@ -258,7 +259,7 @@ BasysNetworkTests >> testIdentifyingRemotePeerWhenRegisteredPeerDoesNotAllowMore
 	newPeer should be: registeredPeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testRemoveRemotePeer [
 
 	network addRemotePeer: #remotePeer.
@@ -268,7 +269,7 @@ BasysNetworkTests >> testRemoveRemotePeer [
 	network remotePeers should not include: #remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysNetworkTests >> testShouldFollowDefaultConnectionTimeoutChangesWhenInstanceIsNotConfigured [
 
 	| current |

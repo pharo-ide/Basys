@@ -24,24 +24,25 @@ Public API and Key Messages
 	connectionPool:		<BasysConnectionPool>
 "
 Class {
-	#name : #BasysRemotePeer,
-	#superclass : #BasysPeer,
+	#name : 'BasysRemotePeer',
+	#superclass : 'BasysPeer',
 	#instVars : [
 		'address',
 		'connectionPool',
 		'maxConnections'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 BasysRemotePeer class >> inside: aBasysNetwork at: anAddress [
 
 	^(self inside: aBasysNetwork)
 		beActiveWith: anAddress
 ]
 
-{ #category : #communication }
+{ #category : 'communication' }
 BasysRemotePeer >> addNewConnectionOpenedRemotelyUsing: aSocket [
 
 	| connection |
@@ -51,17 +52,17 @@ BasysRemotePeer >> addNewConnectionOpenedRemotelyUsing: aSocket [
 	connection startIncomingDataProcess
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> address [
 	^ address
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> address: anObject [
 	address := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 BasysRemotePeer >> addressString [
 
 	address ifNil: [ ^'Unknown address' ].
@@ -69,20 +70,20 @@ BasysRemotePeer >> addressString [
 	^String streamContents: [ :s | address printSimpleStringOn: s ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysRemotePeer >> beActiveWith: anAddress [
 
 	address := anAddress.
 	connectionPool beActive
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysRemotePeer >> bePassive [
 
 	connectionPool bePassive
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysRemotePeer >> close [
 	"Here we really close peer. The pool will be converted to BasysClosedConnectionPool 
 	which forbid any remote communication. Also we remove this peer from the network.
@@ -92,36 +93,36 @@ BasysRemotePeer >> close [
 	network removeRemotePeer: self
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysRemotePeer >> closeConnections [
 	"Here we just close existing connections. Peer is stayed working.
 	ConnectionPool performs a close of all opened connections and removes them"
 	connectionPool clear
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysRemotePeer >> connectToLocalPeerFor: communicationBlock [
 	"Method allocates a connection between a local peer and a receiver 
 	to perform a communication using given communicationBlock"
 	connectionPool allocateConnectionFor: communicationBlock
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> connectionCount [
 	^connectionPool openSize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> connectionPool [
 	^ connectionPool
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> connectionPool: anObject [
 	connectionPool := anObject
 ]
 
-{ #category : #communication }
+{ #category : 'communication' }
 BasysRemotePeer >> ensureIdentity: peerId [
 
 	self isIdentified ifTrue: [ 
@@ -131,102 +132,102 @@ BasysRemotePeer >> ensureIdentity: peerId [
 	network identifyRemotePeer: self as: peerId
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> freeConnectionCount [
 	^connectionPool freeSize
 ]
 
-{ #category : #communication }
+{ #category : 'communication' }
 BasysRemotePeer >> importConnectionsFrom: aRemotePeer [
 
 	aRemotePeer connectionPool migrateConnectionsInto: connectionPool
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysRemotePeer >> initialize [
 	super initialize.
 	
 	connectionPool := BasysPassiveConnectionPool of: self
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isActive [ 
 	^connectionPool isActive
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isBelongsTo: anAddress [
 	^address = anAddress
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isClosed [
 
 	^connectionPool isClosed
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isConnected [
 
 	^connectionPool isEmpty not
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isIdentified [
 
 	^id notNil
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRemotePeer >> isPassive [ 
 	^connectionPool isPassive
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> localPeerId [
 	^network localPeerId
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> maxConnections [
 	^maxConnections ifNil: [ network maxConnectionsPerPeer ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> maxConnections: anObject [
 	maxConnections := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysRemotePeer >> network: aBasysNetwork [
 	super network: aBasysNetwork
 ]
 
-{ #category : #factory }
+{ #category : 'factory' }
 BasysRemotePeer >> newConnection [
 	^BasysConnection with: self inside: network
 ]
 
-{ #category : #communication }
+{ #category : 'communication' }
 BasysRemotePeer >> openNewConnection [
 
 	connectionPool openNewConnection
 ]
 
-{ #category : #communication }
+{ #category : 'communication' }
 BasysRemotePeer >> removeClosedConnection: aConnection [
 
 	connectionPool removeClosedConnection: aConnection
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysRemotePeer >> sendObject: anObject [ 
 
 	self connectToLocalPeerFor: [:connection | 	connection sendObject: anObject ]
 
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysRemotePeer >> trySendObjectIfConnected: anObject [ 
 
 	self isConnected ifFalse: [ ^false ].
@@ -237,7 +238,7 @@ BasysRemotePeer >> trySendObjectIfConnected: anObject [
 
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysRemotePeer >> waitConnection [
 	
 	connectionPool waitOpenedConnection 

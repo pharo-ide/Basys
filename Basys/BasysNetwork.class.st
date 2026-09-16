@@ -81,8 +81,8 @@ This abstraction is probably too naive and needs to be improved to achieve this 
 	peerRegistry:		<BasysPeerRegistry>
 "
 Class {
-	#name : #BasysNetwork,
-	#superclass : #Object,
+	#name : 'BasysNetwork',
+	#superclass : 'Object',
 	#instVars : [
 		'communicationLibrary',
 		'connectionTimeout',
@@ -95,96 +95,97 @@ Class {
 		'connectionTimeout',
 		'maxConnectionsPerPeer'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> connectionTimeout [
 	^connectionTimeout ifNil: [ self defaultConnectionTimeout ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> connectionTimeout: aDuration [
 	connectionTimeout := aDuration
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> defaultConnectionTimeout [
 	^10 seconds
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> defaultMaxConnectionsPerPeer [
 	^10
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> maxConnectionsPerPeer [
 	^maxConnectionsPerPeer ifNil: [ self defaultMaxConnectionsPerPeer ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork class >> maxConnectionsPerPeer: anInteger [
 	maxConnectionsPerPeer := anInteger
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> addNewRemotePeer [
 
 	^peerRegistry addRemotePeer: self newRemotePeer
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> addRemotePeer: aRemotePeer [
 	peerRegistry addRemotePeer: aRemotePeer
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysNetwork >> close [
 	"Method closes all remote peers and their connections.
 	As result all peers become closed and will forbid any remote communication"
 	peerRegistry closeRemotePeers
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysNetwork >> closeConnections [
 	"This method only closes existing connections. All peers are stayed working"
 	peerRegistry closeConnections
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> communicationLibrary [
 	^ communicationLibrary
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> communicationLibrary: anObject [
 	communicationLibrary := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> connectionCount [
 	
 	^peerRegistry connectionCount
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> connectionTimeout [
 	^ connectionTimeout ifNil: [ self class connectionTimeout ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> connectionTimeout: aDuration [
 	connectionTimeout := aDuration
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> identifyLocalPeerOn: aConnection [
 
 	self subclassResponsibility 
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> identifyRemotePeer: aRemotePeer as: peerId [
 	"Identification process ensures the only peer instance for all connections established with same remote side. For users it is transparent:
 	- when user retrieves new active peer using an address the network can already have a passive peer created from incoming connections. The identification in that case will convert new peer to registered one. The become operation here transparently push the registed peer into the user.
@@ -201,7 +202,7 @@ BasysNetwork >> identifyRemotePeer: aRemotePeer as: peerId [
 	aRemotePeer becomeForward: identifiedPeer 
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysNetwork >> initialize [
 	super initialize.
 	
@@ -211,92 +212,92 @@ BasysNetwork >> initialize [
 	peerRegistry := BasysPeerRegistry new
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> localPeer [
 	^ localPeer
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> localPeer: anObject [
 	localPeer := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> localPeerId [
 	^ localPeer id
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> maxConnectionsPerPeer [
 	^ maxConnectionsPerPeer ifNil: [ self class maxConnectionsPerPeer ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> maxConnectionsPerPeer: anInteger [
 	maxConnectionsPerPeer := anInteger
 ]
 
-{ #category : #factory }
+{ #category : 'factory' }
 BasysNetwork >> newLocalPeer [ 
 	^BasysLocalPeer inside: self
 ]
 
-{ #category : #factory }
+{ #category : 'factory' }
 BasysNetwork >> newRemotePeer [ 
 	^BasysRemotePeer inside: self
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> openNewConnectionTo: anAddress [
 
 	^communicationLibrary openConnectionTo: anAddress timeout: self connectionTimeout
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> process: anObject receivedFrom: aRemotePeer [
 
 	self subclassResponsibility 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> processingPriority [
 	^ processingPriority
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> processingPriority: anObject [
 	processingPriority := anObject
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> receiveObjectBy: aBasysConnection [
 
 	self subclassResponsibility 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> remotePeerAt: anAddress [ 
 
 	^peerRegistry remotePeerAt: anAddress ifAbsentRegister: [ self newRemotePeer ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> remotePeers [
 	^ peerRegistry remotePeers
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysNetwork >> removeRemotePeer: aRemotePeer [
 	peerRegistry removeRemotePeer: aRemotePeer 
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 BasysNetwork >> sendObject: anObject by: aBasysConnection [
 
 	self subclassResponsibility 
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysNetwork >> startServer [
 	| server |
 	server := BasysServer for: self.
@@ -304,7 +305,7 @@ BasysNetwork >> startServer [
 	^server
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysNetwork >> startServerOn: portNumber [
 	| server |
 	server := BasysServer for: self on: portNumber.
@@ -312,12 +313,12 @@ BasysNetwork >> startServerOn: portNumber [
 	^server
 ]
 
-{ #category : #'input/output' }
+{ #category : 'input/output' }
 BasysNetwork >> transferInputStreamOn: aSocket [
 	^(communicationLibrary inputStreamOn: aSocket) binary
 ]
 
-{ #category : #'input/output' }
+{ #category : 'input/output' }
 BasysNetwork >> transferOutputStreamOn: aSocket [
 	^(communicationLibrary outputStreamOn: aSocket) binary
 ]

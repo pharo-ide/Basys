@@ -3,7 +3,8 @@ I am an error which reflects a restriction of connection pool to be grown above 
 I can be signaled by pools during #addConnection command.
 "
 Class {
-	#name : #BasysTooManyConnections,
-	#superclass : #Error,
-	#category : #Basys
+	#name : 'BasysTooManyConnections',
+	#superclass : 'Error',
+	#category : 'Basys',
+	#package : 'Basys'
 }

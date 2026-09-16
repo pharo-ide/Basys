@@ -1,16 +1,17 @@
 Class {
-	#name : #BasysConnectionTests,
-	#superclass : #TestCase,
+	#name : 'BasysConnectionTests',
+	#superclass : 'TestCase',
 	#instVars : [
 		'connection',
 		'remotePeer',
 		'socket',
 		'network'
 	],
-	#category : 'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysConnectionTests >> setUp [
 	super setUp.
 	
@@ -24,7 +25,7 @@ BasysConnectionTests >> setUp [
 	connection processingPriority: Processor userBackgroundPriority 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testBecomeClosedWhenIncomingDataProcessIsTerminated [
 	
 	connection stub incomingDataLoop 
@@ -38,7 +39,7 @@ BasysConnectionTests >> testBecomeClosedWhenIncomingDataProcessIsTerminated [
 	connection incomingDataProcess should be: nil
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testClosing [
 	
 	connection stub incomingDataLoop 
@@ -51,7 +52,7 @@ BasysConnectionTests >> testClosing [
 	connection should receive closeSocketSafely
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testClosingShouldRemoveItFromOwningPeer [
 	
 	connection close.
@@ -59,7 +60,7 @@ BasysConnectionTests >> testClosingShouldRemoveItFromOwningPeer [
 	remotePeer should receive removeClosedConnection: connection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testClosingWhenItWasNotOpened [
 	
 	connection stub.
@@ -70,7 +71,7 @@ BasysConnectionTests >> testClosingWhenItWasNotOpened [
 	connection should receive closeSocketSafely
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testGettingLocalPeerId [
 	
 	| id |
@@ -79,7 +80,7 @@ BasysConnectionTests >> testGettingLocalPeerId [
 	id should beReturnedFrom: [network localPeerId]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testGettingRemotePeerId [
 	
 	| id |
@@ -88,7 +89,7 @@ BasysConnectionTests >> testGettingRemotePeerId [
 	id should beReturnedFrom: [remotePeer id]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testHasProcessingPriorityFromNetworkByDefault [
 
 	connection processingPriority: nil.
@@ -96,7 +97,7 @@ BasysConnectionTests >> testHasProcessingPriorityFromNetworkByDefault [
 	connection processingPriority should beReturnedFrom: [ network processingPriority ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testIsIdentified [
 	
 	| result |
@@ -105,7 +106,7 @@ BasysConnectionTests >> testIsIdentified [
 	result should beReturnedFrom: [remotePeer isIdentified]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testIsOpenedWhenSocketIsConnected [
 	
 	connection socket: nil.
@@ -115,7 +116,7 @@ BasysConnectionTests >> testIsOpenedWhenSocketIsConnected [
 	connection should be isOpened
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testIsValid [
 	
 	socket := Mock new.
@@ -124,7 +125,7 @@ BasysConnectionTests >> testIsValid [
 	connection isValid should beReturnedFrom: [ socket isConnected ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testIsValidWhenNotOpenedYet [
 	
 	connection socket: nil.
@@ -133,7 +134,7 @@ BasysConnectionTests >> testIsValidWhenNotOpenedYet [
 	connection should be isValid
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testOpeningShouldAssignSocket [
 	
 	remotePeer stub address willReturn: #peerAddress.
@@ -144,7 +145,7 @@ BasysConnectionTests >> testOpeningShouldAssignSocket [
 		network openNewConnectionTo: #peerAddress]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testOpeningShouldCloseConnectionWhenIdentificationFails [
 	
 	| error |
@@ -157,7 +158,7 @@ BasysConnectionTests >> testOpeningShouldCloseConnectionWhenIdentificationFails 
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testOpeningShouldCloseConnectionWhenReceivedPeerIdIsWrong [
 	
 	| error |
@@ -170,7 +171,7 @@ BasysConnectionTests >> testOpeningShouldCloseConnectionWhenReceivedPeerIdIsWron
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testOpeningShouldEnsurePeerIdentityWithReceivedValue [
 	
 	(network stub identifyLocalPeerOn: connection) willReturn: #remotePeerId.
@@ -180,7 +181,7 @@ BasysConnectionTests >> testOpeningShouldEnsurePeerIdentityWithReceivedValue [
 	remotePeer should receive ensureIdentity: #remotePeerId
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testOpeningShouldStartIncompingDataProcessBeforeIdentification [
 	
 	connection stub.
@@ -191,7 +192,7 @@ BasysConnectionTests >> testOpeningShouldStartIncompingDataProcessBeforeIdentifi
 	network identifyLocalPeerOn: connection] should beDoneInOrder
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testProcessingIncomingObject [
 	
 	(network stub receiveObjectBy: connection) willReturn: #receivedObject.
@@ -201,7 +202,7 @@ BasysConnectionTests >> testProcessingIncomingObject [
 	network should takeAWhile to receive process: #receivedObject receivedFrom: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testProcessingIncomingObjectShouldBeAsync [
 	
 	connection processIncomingObject.
@@ -210,7 +211,7 @@ BasysConnectionTests >> testProcessingIncomingObjectShouldBeAsync [
 		inAnotherProcess
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testProcessingIncomingObjectShouldBeDoneWithProcessingPriority [
 	
 	connection processIncomingObject.
@@ -219,7 +220,7 @@ BasysConnectionTests >> testProcessingIncomingObjectShouldBeDoneWithProcessingPr
 		inProcessWhich 	priority should be: connection processingPriority
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testSendingObject [
 	
 	connection sendObject: #object.
@@ -227,7 +228,7 @@ BasysConnectionTests >> testSendingObject [
 	network should receive sendObject: #object by: connection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testSendingObjectWhenConnectionIsNotOpened [
 	
 	connection stub isOpened willReturn: false.
@@ -237,7 +238,7 @@ BasysConnectionTests >> testSendingObjectWhenConnectionIsNotOpened [
 	connection should receive open
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysConnectionTests >> testStartingIncomingDataProcess [
 	
 	connection stub incomingDataLoop will: [ 10 seconds wait ].

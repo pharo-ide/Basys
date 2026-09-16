@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysLocalPeerTests,
-	#superclass : #BasysPeerTestCase,
-	#category : 'Basys-Tests'
+	#name : 'BasysLocalPeerTests',
+	#superclass : 'BasysPeerTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysLocalPeerTests >> peerClass [
 	^BasysLocalPeer 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysLocalPeerTests >> testHasIdByDefault [
 
 	peer id should not be: nil

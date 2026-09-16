@@ -77,8 +77,8 @@ Internal Representation and Key Implementation Points.
 	remotePeer:		<BasysRemotePeer>
 "
 Class {
-	#name : #BasysConnectionPool,
-	#superclass : #Object,
+	#name : 'BasysConnectionPool',
+	#superclass : 'Object',
 	#instVars : [
 		'remotePeer',
 		'connections',
@@ -86,21 +86,22 @@ Class {
 		'connectivityPollingRate',
 		'stateChangeSemaphore'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool class >> isAbstract [ 	
 	^self = BasysConnectionPool 
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 BasysConnectionPool class >> of: aBasysRemotePeer [
 	^self new 
 		remotePeer: aBasysRemotePeer
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> addConnection: aBasysConnection [
 	
 	self changeStateBy: [ 
@@ -110,7 +111,7 @@ BasysConnectionPool >> addConnection: aBasysConnection [
 	]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> addNewConnection [
 	| newConnection |
 	newConnection := remotePeer newConnection.
@@ -118,7 +119,7 @@ BasysConnectionPool >> addNewConnection [
 	^newConnection
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> allocateConnection [	
 
 	[
@@ -134,7 +135,7 @@ BasysConnectionPool >> allocateConnection [
 	] repeat
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> allocateConnectionFor: communicationBlock [
 
 	| connection communicationFailed |
@@ -151,30 +152,30 @@ BasysConnectionPool >> allocateConnectionFor: communicationBlock [
 			self releaseConnection: connection ]]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> allowNewConnection [
 	self cleanInvalidConnections.
 		
 	self size >= remotePeer maxConnections ifTrue: [ ^ BasysTooManyConnections signal ]
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> beActive [ 
 	MirrorPrimitives setClass: BasysActiveConnectionPool to: self
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> bePassive [ 
 	MirrorPrimitives setClass: BasysPassiveConnectionPool to: self
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> busySize [
 
 	^connections count: [ :each | each isBusy ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> changeStateBy: aBlock [
 
 	self guardAccessDuring: aBlock.
@@ -182,12 +183,12 @@ BasysConnectionPool >> changeStateBy: aBlock [
 	stateChangeSemaphore signal
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> checkConnectivity [
 	self cleanInvalidConnections
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> cleanInvalidConnections [
 	| invalidConnections |
 	
@@ -195,7 +196,7 @@ BasysConnectionPool >> cleanInvalidConnections [
 	invalidConnections do: [ :each | each close ] "close will remove conneciton from the pool"
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> clear [
 	"Every #close operation here will remove closed connection from the pool
 	(through #removeCloseConnection: method).
@@ -205,29 +206,29 @@ BasysConnectionPool >> clear [
 	currentConnections do: [ :each | each close ]
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> close [
 	MirrorPrimitives setClass: BasysClosedConnectionPool to: self.
 	self clear
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> connectivityPollingRate [
 	^ connectivityPollingRate
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> connectivityPollingRate: anObject [
 	connectivityPollingRate := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> freeSize [
 
 	^connections count: [ :each | each isBusy not ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> guardAccessDuring: aBlock [
 	"Guard access should ensure that any error during given block will not leave the lock active.
 	It allows to safely open debugger and continue usage of the pool.
@@ -244,13 +245,13 @@ BasysConnectionPool >> guardAccessDuring: aBlock [
 	^result
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool >> includesConnection: aConnection [ 
 
 	^connections includes: aConnection
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysConnectionPool >> initialize [ 
 	super initialize.
 	connections := OrderedCollection new.
@@ -259,27 +260,27 @@ BasysConnectionPool >> initialize [
 	connectivityPollingRate := 100 milliSeconds
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool >> isActive [ 
 	self subclassResponsibility 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool >> isClosed [
 	^false
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool >> isEmpty [ 
 	^self size = 0
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPool >> isPassive [ 
 	^self isActive not
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> migrateConnectionsInto: anotherConnectionPool [
 
 	self changeStateBy: [ 
@@ -289,46 +290,46 @@ BasysConnectionPool >> migrateConnectionsInto: anotherConnectionPool [
 	]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 BasysConnectionPool >> nextFreeConnectionOrNil [
 	^connections detect: [ :each | each isBusy not ] ifNone: [ nil ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> openSize [
 
 	^connections count: [ :each | each isOpened ]
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> releaseConnection: aBasysConnection [
 		
 	self changeStateBy: [ aBasysConnection beFree ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> remotePeer [
 	^ remotePeer
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> remotePeer: anObject [
 	remotePeer := anObject
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> removeClosedConnection: aConnection [
 
 	self changeStateBy: [ connections remove: aConnection ifAbsent: []]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysConnectionPool >> size [
 
 	^connections size
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysConnectionPool >> waitOpenedConnection [	
 
 	[

@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysOpenedConnectionPoolTestCase,
-	#superclass : #BasysConnectionPoolTestCase,
-	#category : #'Basys-Tests'
+	#name : 'BasysOpenedConnectionPoolTestCase',
+	#superclass : 'BasysConnectionPoolTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysOpenedConnectionPoolTestCase class >> isAbstract [ 	
 	^self = BasysOpenedConnectionPoolTestCase 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testAssignsPeerForAddedConnections [
 
 	| connection |
@@ -20,7 +21,7 @@ BasysOpenedConnectionPoolTestCase >> testAssignsPeerForAddedConnections [
 	connection remotePeer should be: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testChoosesFreeConnectionForAllocation [
 
 	| reusedConnection freeConnection busyConnection |
@@ -33,7 +34,7 @@ BasysOpenedConnectionPoolTestCase >> testChoosesFreeConnectionForAllocation [
 	reusedConnection should be: freeConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testChoosesValidConnectionsForAllocation [
 
 	| invalidConnection validConnection allocatedConnection |
@@ -47,7 +48,7 @@ BasysOpenedConnectionPoolTestCase >> testChoosesValidConnectionsForAllocation [
 	allocatedConnection should be: validConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testClosesAllConnectionsDuringClear [
 
 	| connection1 connection2 |
@@ -62,7 +63,7 @@ BasysOpenedConnectionPoolTestCase >> testClosesAllConnectionsDuringClear [
 	connection2 should receive close
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testClosesAllConnectionsDuringClose [
 
 	| connection1 connection2 |
@@ -76,7 +77,7 @@ BasysOpenedConnectionPoolTestCase >> testClosesAllConnectionsDuringClose [
 	connection2 should receive close
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testClosesAndRemovesInvalidConnectionsDuringAdditionOfNewOne [
 
 	| invalidConnection validConnection newConnection |
@@ -92,7 +93,7 @@ BasysOpenedConnectionPoolTestCase >> testClosesAndRemovesInvalidConnectionsDurin
 	connectionPool should not be includesConnection: invalidConnection.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testClosesAndRemovesInvalidConnectionsDuringAllocation [
 
 	| invalidConnection validConnection |
@@ -107,7 +108,7 @@ BasysOpenedConnectionPoolTestCase >> testClosesAndRemovesInvalidConnectionsDurin
 	connectionPool should not be includesConnection: invalidConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testConvertsItselfToClosedPoolDuringClose [
 
 	connectionPool close.
@@ -115,7 +116,7 @@ BasysOpenedConnectionPoolTestCase >> testConvertsItselfToClosedPoolDuringClose [
 	connectionPool should beInstanceOf: BasysClosedConnectionPool 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testConvertsToActivePool [
 
 	connectionPool beActive.
@@ -123,7 +124,7 @@ BasysOpenedConnectionPoolTestCase >> testConvertsToActivePool [
 	connectionPool should beInstanceOf: BasysActiveConnectionPool
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testConvertsToPassivePool [
 
 	connectionPool bePassive.
@@ -131,7 +132,7 @@ BasysOpenedConnectionPoolTestCase >> testConvertsToPassivePool [
 	connectionPool should beInstanceOf: BasysPassiveConnectionPool
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testDetectsFreeConnectionWithoutReleaseSignal [
 	| busyConnection retrievedConnection |
 	remotePeer stub maxConnections willReturn: 1.
@@ -148,7 +149,7 @@ BasysOpenedConnectionPoolTestCase >> testDetectsFreeConnectionWithoutReleaseSign
 	retrievedConnection should be: busyConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testDoesNotLockWhenFailsToAddTooManyConnections [
 	| connection connection2 connection3 process |
 	connection := Mock new.
@@ -164,7 +165,7 @@ BasysOpenedConnectionPoolTestCase >> testDoesNotLockWhenFailsToAddTooManyConnect
 	[connectionPool addConnection: connection3] should raise: BasysTooManyConnections
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testFailsAllocationWhenCloseHappensDuringWait [
 	| busyConnection  error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -183,7 +184,7 @@ BasysOpenedConnectionPoolTestCase >> testFailsAllocationWhenCloseHappensDuringWa
 	error should beInstanceOf: BasysRemotePeerClosed 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testFailsToAddTooManyConnections [
 
 	| connection connection2 err |
@@ -195,13 +196,13 @@ BasysOpenedConnectionPoolTestCase >> testFailsToAddTooManyConnections [
 	[connectionPool addConnection: connection2] should raise: BasysTooManyConnections
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testIsNotClosed [
 
 	connectionPool should not be isClosed
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testKnowsBusyConnectionsCount [
 
 	| busyConnection |
@@ -214,7 +215,7 @@ BasysOpenedConnectionPoolTestCase >> testKnowsBusyConnectionsCount [
 	connectionPool busySize should equal: 1
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testKnowsConnectionsCount [
 
 	connectionPool addConnection: Mock new.
@@ -223,7 +224,7 @@ BasysOpenedConnectionPoolTestCase >> testKnowsConnectionsCount [
 	connectionPool size should equal: 2
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testKnowsFreeConnectionsCount [
 
 	| busyConnection |
@@ -236,7 +237,7 @@ BasysOpenedConnectionPoolTestCase >> testKnowsFreeConnectionsCount [
 	connectionPool freeSize should equal: 2
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testKnowsOpenedConnectionsCount [
 
 	| openedConnection |
@@ -249,7 +250,7 @@ BasysOpenedConnectionPoolTestCase >> testKnowsOpenedConnectionsCount [
 	connectionPool openSize should equal: 1
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testMarksAllocatedConnectionsAsBusy [
 
 	| allocatedConnection freeConnection |
@@ -260,7 +261,7 @@ BasysOpenedConnectionPoolTestCase >> testMarksAllocatedConnectionsAsBusy [
 	allocatedConnection should receive beBusy
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testMarksReleasedConnectionsAsFree [
 
 	| connection |
@@ -271,7 +272,7 @@ BasysOpenedConnectionPoolTestCase >> testMarksReleasedConnectionsAsFree [
 	connection should receive beFree
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testMigratesConnectionsIntoAnotherPool [
 
 	| anotherPool connection |
@@ -285,7 +286,7 @@ BasysOpenedConnectionPoolTestCase >> testMigratesConnectionsIntoAnotherPool [
 	connectionPool should be isEmpty
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testPassesCommunicationFailureToSender [
 	| freeConnection error |
 	freeConnection := Mock new.
@@ -296,7 +297,7 @@ BasysOpenedConnectionPoolTestCase >> testPassesCommunicationFailureToSender [
 	] should raise: error
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testReleasesConnectionWhenCommunicationCompletes [
 	| freeConnection |
 	freeConnection := Mock new.
@@ -311,7 +312,7 @@ BasysOpenedConnectionPoolTestCase >> testReleasesConnectionWhenCommunicationComp
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testReleasesConnectionWhenCommunicationFailed [
 	| freeConnection |
 	freeConnection := Mock new.
@@ -327,7 +328,7 @@ BasysOpenedConnectionPoolTestCase >> testReleasesConnectionWhenCommunicationFail
 	freeConnection should receive beFree once
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testRemovesClosedConnection [
 
 	| connection |
@@ -339,7 +340,7 @@ BasysOpenedConnectionPoolTestCase >> testRemovesClosedConnection [
 	connectionPool should be isEmpty
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testWaitsAnyNewConnectionWhenAllAreBusy [
 	| retrievedConnection  newConnection busyConnection |
 	remotePeer stub maxConnections willReturn: 1.
@@ -356,7 +357,7 @@ BasysOpenedConnectionPoolTestCase >> testWaitsAnyNewConnectionWhenAllAreBusy [
 	retrievedConnection should be: newConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testWaitsBusyConnectionsToBeFreeWhenAllAreBusy [
 	| busyConnection retrievedConnection  |
 	remotePeer stub maxConnections willReturn: 1.
@@ -371,7 +372,7 @@ BasysOpenedConnectionPoolTestCase >> testWaitsBusyConnectionsToBeFreeWhenAllAreB
 	retrievedConnection should be: busyConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysOpenedConnectionPoolTestCase >> testWaitsValidConnectionWhenFreeWasInvalid [
 	| busyConnection retrievedConnection  invalidConnection |
 	remotePeer stub maxConnections willReturn: 2.

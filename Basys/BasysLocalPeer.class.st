@@ -7,19 +7,20 @@ I use UUID for that purpose.
 Concrete network implementations can use me and remote peers polymorphically by implementing required behaviour on both classes.
 "
 Class {
-	#name : #BasysLocalPeer,
-	#superclass : #BasysPeer,
-	#category : #Basys
+	#name : 'BasysLocalPeer',
+	#superclass : 'BasysPeer',
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysLocalPeer >> initialize [
 	super initialize.
 	
 	id := UUID new. 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysLocalPeer >> isConnected [
 	^true
 ]

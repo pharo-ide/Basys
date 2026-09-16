@@ -1,1 +1,1 @@
-Package { #name : #'Basys-Tests' }
+Package { #name : 'Basys-Tests' }
