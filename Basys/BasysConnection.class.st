@@ -75,7 +75,7 @@ BasysConnection >> close [
 	And there are two cases where the actual close needs to be performed directly: 
 		- data process is not started yet
 		- data process is in very beggining step where it is not able to handle the termination"		
-	(incomingDataProcess notNil and: [ incomingDataProcess isActiveProcess not ]) ifTrue: [
+	(incomingDataProcess notNil and: [ incomingDataProcess isActive not ]) ifTrue: [
 		"Here the close is performed from the outside of the connection (not under the data process)"	
 		incomingDataProcess terminate.
 		"If terminate really did the close it will nil the process variable. And therefore the return"
