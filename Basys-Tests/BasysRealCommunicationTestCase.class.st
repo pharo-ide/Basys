@@ -1,26 +1,27 @@
 Class {
-	#name : #BasysRealCommunicationTestCase,
-	#superclass : #TCPServerTestCase,
+	#name : 'BasysRealCommunicationTestCase',
+	#superclass : 'TCPServerTestCase',
 	#instVars : [
 		'forkedProcesses',
 		'serverSideNetwork',
 		'clientSideNetwork'
 	],
-	#category : 'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysRealCommunicationTestCase class >> isAbstract [
 	^self == BasysRealCommunicationTestCase 
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> connectToServerPeer [
 
 	^clientSideNetwork remotePeerAt: self serverAddress. 
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> fork: aBlock [
 
 	| process |
@@ -31,26 +32,26 @@ BasysRealCommunicationTestCase >> fork: aBlock [
 	^process
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> forkAndHalt: aBlock [
 
 	self fork: aBlock.
 	self halt.
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> forkAndWait: aBlock [
 
 	self fork: aBlock.
 	self waitLastProcessFinished 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> networkClass [
 	self subclassResponsibility 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> passForkedProcesses [
 	"While this trick looks bad it is quite difficult to control processes which are forked by tested code.
 	This yield loop works well in practice.
@@ -58,17 +59,17 @@ BasysRealCommunicationTestCase >> passForkedProcesses [
 	10 timesRepeat: [Processor yield]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> serverClass [
 	^BasysServer
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> serverSidePeer [
 	^serverSideNetwork remotePeers first
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> setUp [
 	super setUp.
 	
@@ -84,7 +85,7 @@ BasysRealCommunicationTestCase >> setUp [
 	
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> tearDown [
 
 	forkedProcesses do: #terminate.
@@ -94,7 +95,7 @@ BasysRealCommunicationTestCase >> tearDown [
 	super tearDown.
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 BasysRealCommunicationTestCase >> waitLastProcessFinished [
 	| lastProcess |
 	lastProcess := forkedProcesses last.
@@ -106,7 +107,7 @@ BasysRealCommunicationTestCase >> waitLastProcessFinished [
 	lastProcess isTerminated ifFalse: [ self fail: 'Last process was suspended and not terminated' ]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTestCase >> waitServerSidePeer [
 	
 	| peer |

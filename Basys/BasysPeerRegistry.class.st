@@ -8,16 +8,17 @@ Internal Representation and Key Implementation Points.
 	remotePeers:		<OrderedCollection<BasysRemotePeer>>
 "
 Class {
-	#name : #BasysPeerRegistry,
-	#superclass : #Object,
+	#name : 'BasysPeerRegistry',
+	#superclass : 'Object',
 	#instVars : [
 		'accessGuard',
 		'remotePeers'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> addRemotePeer: aRemotePeer [
 
 	accessGuard critical: [ remotePeers add: aRemotePeer ].
@@ -25,7 +26,7 @@ BasysPeerRegistry >> addRemotePeer: aRemotePeer [
 	^aRemotePeer
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysPeerRegistry >> closeConnections [
 	"This method only close existing connections. All peers are stayed working"
 	
@@ -34,7 +35,7 @@ BasysPeerRegistry >> closeConnections [
 	]
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysPeerRegistry >> closeRemotePeers [
 	"Method closes all connected peers and their connections.
 	As result all peers become closed and will forbid any remote communication
@@ -44,7 +45,7 @@ BasysPeerRegistry >> closeRemotePeers [
 	currentPeers do: [ :each | each close ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> connectionCount [
 
 	^accessGuard critical: [ 
@@ -52,7 +53,7 @@ BasysPeerRegistry >> connectionCount [
 	]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> identifyRemotePeer: aRemotePeer as: peerId [
 
 	^accessGuard critical: [ 
@@ -63,7 +64,7 @@ BasysPeerRegistry >> identifyRemotePeer: aRemotePeer as: peerId [
 	]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysPeerRegistry >> initialize [
 	super initialize.
 	
@@ -71,12 +72,12 @@ BasysPeerRegistry >> initialize [
 	remotePeers := OrderedCollection new
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysPeerRegistry >> isEmpty [ 
 	^remotePeers isEmpty "it is thread safe operation. No need for accessGuard"
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 BasysPeerRegistry >> printOn: aStream [
 	super printOn: aStream.
 	
@@ -86,7 +87,7 @@ BasysPeerRegistry >> printOn: aStream [
 		nextPut: $)
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> remotePeerAt: anAddress ifAbsentRegister: peerBlock [
 
 	^accessGuard critical: [ | newPeer |
@@ -98,12 +99,12 @@ BasysPeerRegistry >> remotePeerAt: anAddress ifAbsentRegister: peerBlock [
 	]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> remotePeers [
 	^remotePeers
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> removeRemotePeer: aRemotePeer [
 
 	accessGuard critical: [ 
@@ -111,7 +112,7 @@ BasysPeerRegistry >> removeRemotePeer: aRemotePeer [
 	]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeerRegistry >> size [
 	^remotePeers size
 ]

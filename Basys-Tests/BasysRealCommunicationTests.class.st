@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysRealCommunicationTests,
-	#superclass : #BasysRealCommunicationTestCase,
-	#category : 'Basys-Tests'
+	#name : 'BasysRealCommunicationTests',
+	#superclass : 'BasysRealCommunicationTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRealCommunicationTests >> networkClass [
 	^BasysNetworkExample
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testClosingConnectionImmediatelyAfterOpen [
  
 	| clientSidePeer |
@@ -20,7 +21,7 @@ BasysRealCommunicationTests >> testClosingConnectionImmediatelyAfterOpen [
 	serverSideNetwork where connectionCount should takeAWhile to be: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testClosingConnectionWhenRemoteSideWaitsIncomingData [
  
 	| clientSidePeer |
@@ -34,7 +35,7 @@ BasysRealCommunicationTests >> testClosingConnectionWhenRemoteSideWaitsIncomingD
 	serverSideNetwork where connectionCount should takeAWhile to be: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testClosingPeerConnections [
  
 	| clientSidePeer |
@@ -48,7 +49,7 @@ BasysRealCommunicationTests >> testClosingPeerConnections [
 	clientSideNetwork connectionCount should be: 0
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testConnectionEstablishingOnClosedPeer [
  
 	| remotePeer |
@@ -58,7 +59,7 @@ BasysRealCommunicationTests >> testConnectionEstablishingOnClosedPeer [
 	[remotePeer openNewConnection] should raise: MessageNotUnderstood 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testConvertingPassivePeerToActive [
  
 	| passivePeer activePeer |
@@ -84,7 +85,7 @@ BasysRealCommunicationTests >> testConvertingPassivePeerToActive [
 	passivePeer connectionCount should be: 3
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testFailedRequestShouldPassErrorAndFreeConnection [
  
 	| remotePeer errorCatched |
@@ -98,7 +99,7 @@ BasysRealCommunicationTests >> testFailedRequestShouldPassErrorAndFreeConnection
 	errorCatched should be: true
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testFirstConnectionOpening [
  
 	| clientSidePeer |
@@ -114,7 +115,7 @@ BasysRealCommunicationTests >> testFirstConnectionOpening [
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testOpeningNewConnectionWhenClientSidePeerDoesNotAllowMoreConnections [
 
 	| clientSidePeer |
@@ -127,7 +128,7 @@ BasysRealCommunicationTests >> testOpeningNewConnectionWhenClientSidePeerDoesNot
 	clientSideNetwork connectionCount should be: 1
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testOpeningNewConnectionWhenServerDoesNotAllowThemAtAll [
  
 	| clientSidePeer |
@@ -141,7 +142,7 @@ BasysRealCommunicationTests >> testOpeningNewConnectionWhenServerDoesNotAllowThe
 	serverSideNetwork remotePeers should haveSize: 0
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testOpeningNewConnectionWhenServerSidePeerDoesNotAllowMoreConnections [
  
 	| clientSidePeer serverSidePeer |
@@ -157,7 +158,7 @@ BasysRealCommunicationTests >> testOpeningNewConnectionWhenServerSidePeerDoesNot
 	serverSideNetwork remotePeers should equal: { serverSidePeer }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestFromClientToServer [
  
 	| remotePeer |
@@ -171,7 +172,7 @@ BasysRealCommunicationTests >> testRequestFromClientToServer [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestFromClientToServerAfterConnectionCloseHappens [
  
 	| remotePeer |
@@ -186,7 +187,7 @@ BasysRealCommunicationTests >> testRequestFromClientToServerAfterConnectionClose
 	serverSideNetwork lastReceivedString should equal: 'server to client'
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestFromServerToClient [
  
 	| remotePeer serverSidePeer |
@@ -202,7 +203,7 @@ BasysRealCommunicationTests >> testRequestFromServerToClient [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestFromServerToClientWhenAllConnectionsWereClosedByClient [
  
 	| clientSidePeer serverSidePeer |
@@ -217,7 +218,7 @@ BasysRealCommunicationTests >> testRequestFromServerToClientWhenAllConnectionsWe
 	serverSidePeer connectionCount should equal: 0
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestOnClosedActivePeer [
  
 	| remotePeer |
@@ -227,7 +228,7 @@ BasysRealCommunicationTests >> testRequestOnClosedActivePeer [
 	[remotePeer connectToLocalPeerFor:[:connection | ]] should raise: BasysRemotePeerClosed
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testRequestOnClosedPassivePeer [
  
 	| serverSidePeer |
@@ -238,7 +239,7 @@ BasysRealCommunicationTests >> testRequestOnClosedPassivePeer [
 	[serverSidePeer connectToLocalPeerFor:[:connection | ]] should raise: BasysRemotePeerClosed
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testSendingSingleObject [
  
 	| remotePeer |
@@ -252,7 +253,7 @@ BasysRealCommunicationTests >> testSendingSingleObject [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testSendingTwoObjectsImmediately [
  
 	| remotePeer |
@@ -267,7 +268,7 @@ BasysRealCommunicationTests >> testSendingTwoObjectsImmediately [
 	serverSideNetwork lastReceivedString should equal: 'test string2'
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testTimeoutOnWaitingIncomingObject [
  
 	| remotePeer |
@@ -283,7 +284,7 @@ BasysRealCommunicationTests >> testTimeoutOnWaitingIncomingObject [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testTwoParallelRequestsFromClientToServer [
  
 	| remotePeer |
@@ -297,7 +298,7 @@ BasysRealCommunicationTests >> testTwoParallelRequestsFromClientToServer [
 	remotePeer where connectionCount should takeAWhile to be: 2
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testTwoParallelRequestsFromServerToClient [
  
 	| clientSidePeer serverSidePeer forkIsFirst |
@@ -319,7 +320,7 @@ BasysRealCommunicationTests >> testTwoParallelRequestsFromServerToClient [
 	[ forkIsFirst ] should takeAWhile to be: true
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testTwoSequentialRequestsFromClientToServer [
  
 	| remotePeer |
@@ -335,7 +336,7 @@ BasysRealCommunicationTests >> testTwoSequentialRequestsFromClientToServer [
 	serverSideNetwork lastReceivedString should equal: 'second'.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testWaitingConnetionByActivePeer [
 	| remotePeer |
 	remotePeer := self connectToServerPeer.
@@ -351,7 +352,7 @@ BasysRealCommunicationTests >> testWaitingConnetionByActivePeer [
 	remotePeer connectionCount should equal: 1
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRealCommunicationTests >> testWaitingConnetionByPassivePeer [
 	| remotePeer done serverSideRemotePeer |
 	remotePeer := self connectToServerPeer.

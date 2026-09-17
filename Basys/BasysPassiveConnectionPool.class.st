@@ -4,19 +4,20 @@ I am a special kind of pool which is unable to open new connection with remote p
 I raise a BasysConnectionDoesNotExist error when user asks new connection and nothing exists
 "
 Class {
-	#name : #BasysPassiveConnectionPool,
-	#superclass : #BasysConnectionPool,
-	#category : #Basys
+	#name : 'BasysPassiveConnectionPool',
+	#superclass : 'BasysConnectionPool',
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 BasysPassiveConnectionPool >> checkConnectivity [
 	super checkConnectivity.
 	
 	connections ifEmpty: [ BasysNoConnection signal ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysPassiveConnectionPool >> isActive [
 	^false
 ]

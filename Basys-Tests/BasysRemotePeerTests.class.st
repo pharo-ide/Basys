@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysRemotePeerTests,
-	#superclass : #BasysPeerTestCase,
-	#category : #'Basys-Tests'
+	#name : 'BasysRemotePeerTests',
+	#superclass : 'BasysPeerTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysRemotePeerTests >> peerClass [
 	^BasysRemotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testAddingNewConnectionOpenedRemotely [
 
 	| connection pool |
@@ -25,7 +26,7 @@ BasysRemotePeerTests >> testAddingNewConnectionOpenedRemotely [
 	connection startIncomingDataProcess  ] should beDoneInOrder 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testBelongsToOwnAddress [
 
 	| actual |
@@ -36,7 +37,7 @@ BasysRemotePeerTests >> testBelongsToOwnAddress [
 	actual should be: true
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testCanBeConfiguredWithMaxConnectionsLimit [
 	
 	peer maxConnections: 100.
@@ -44,7 +45,7 @@ BasysRemotePeerTests >> testCanBeConfiguredWithMaxConnectionsLimit [
 	peer maxConnections should be: 100
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testClosingConnections [
 	
 	peer connectionPool stub.
@@ -54,7 +55,7 @@ BasysRemotePeerTests >> testClosingConnections [
 	peer connectionPool should receive clear
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testClosingShouldCloseConnectionPool [
 	
 	peer connectionPool stub.
@@ -65,7 +66,7 @@ BasysRemotePeerTests >> testClosingShouldCloseConnectionPool [
 	peer should be isClosed
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testClosingShouldMakePeerClosed [
 	
 	peer close.
@@ -73,7 +74,7 @@ BasysRemotePeerTests >> testClosingShouldMakePeerClosed [
 	peer should be isClosed
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testClosingShouldRemovePeerFromNetwork [
 	
 	peer close.
@@ -81,7 +82,7 @@ BasysRemotePeerTests >> testClosingShouldRemovePeerFromNetwork [
 	network should receive removeRemotePeer: peer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testConnectionCount [
 	
 	peer connectionPool stub.
@@ -89,7 +90,7 @@ BasysRemotePeerTests >> testConnectionCount [
 	peer connectionCount should beReturnedFrom: [ peer connectionPool openSize ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testCreatingNewConnection [
 
 	| connection |
@@ -100,7 +101,7 @@ BasysRemotePeerTests >> testCreatingNewConnection [
 	connection remotePeer should be: peer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testCreationActivePeerUsingAddress [
 	
 	peer := BasysRemotePeer inside: network at: #address.
@@ -111,7 +112,7 @@ BasysRemotePeerTests >> testCreationActivePeerUsingAddress [
 	peer connectionPool remotePeer should be: peer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testEnsureIdentityWhenItIsAlreadyIdentified [
 	peer id: #peerId.
 	
@@ -121,7 +122,7 @@ BasysRemotePeerTests >> testEnsureIdentityWhenItIsAlreadyIdentified [
 	network should not receive identifyRemotePeer: Any as: Any
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testEnsureIdentityWhenItIsAlreadyIdentifiedButAsAnotherPeer [
 
 	peer id: #peerId.
@@ -131,7 +132,7 @@ BasysRemotePeerTests >> testEnsureIdentityWhenItIsAlreadyIdentifiedButAsAnotherP
 	network should not receive identifyRemotePeer: Any as: Any
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testEnsureIdentityWhenItIsNotYetIdentified [
 	peer id: nil.
 	
@@ -142,7 +143,7 @@ BasysRemotePeerTests >> testEnsureIdentityWhenItIsNotYetIdentified [
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testFreeConnectionCount [
 	
 	peer connectionPool stub.
@@ -150,7 +151,7 @@ BasysRemotePeerTests >> testFreeConnectionCount [
 	peer freeConnectionCount should beReturnedFrom: [ peer connectionPool freeSize ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testGettingLocalPeerId [
 
 	network stub localPeerId willReturn: #localPeerId.
@@ -158,20 +159,20 @@ BasysRemotePeerTests >> testGettingLocalPeerId [
 	peer localPeerId should be: #localPeerId
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testHasDefaultMaxConnectionsByDefault [
 	
 	peer maxConnections should beReturnedFrom: [ network maxConnectionsPerPeer ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testHasPassiveConnectionPoolByDefault [
 
 	peer connectionPool should beInstanceOf: BasysPassiveConnectionPool.
 	peer connectionPool remotePeer should be: peer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testImportingConnectionsFromAnotherPeer [
 
 	| anotherPeer |
@@ -183,7 +184,7 @@ BasysRemotePeerTests >> testImportingConnectionsFromAnotherPeer [
 	anotherPeer connectionPool should receive migrateConnectionsInto: peer connectionPool
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testIsIdentified [
 	
 	peer id: nil.
@@ -195,7 +196,7 @@ BasysRemotePeerTests >> testIsIdentified [
 	peer should be isIdentified.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testMakingActivePeer [
 	
 	peer connectionPool stub.
@@ -207,7 +208,7 @@ BasysRemotePeerTests >> testMakingActivePeer [
 	peer should be isActive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testMakingPassivePeer [
 	
 	peer connectionPool stub.
@@ -218,7 +219,7 @@ BasysRemotePeerTests >> testMakingPassivePeer [
 	peer should be isPassive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testNotBelongsToDifferentAddress [
 
 	| actual |
@@ -229,7 +230,7 @@ BasysRemotePeerTests >> testNotBelongsToDifferentAddress [
 	actual should be: false
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testOpeningNewConnection [
 
 	| activePool |
@@ -241,7 +242,7 @@ BasysRemotePeerTests >> testOpeningNewConnection [
 	activePool should receive openNewConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testRemoveClosedConnection [
 
 	| connection |
@@ -252,7 +253,7 @@ BasysRemotePeerTests >> testRemoveClosedConnection [
 	peer connectionPool should receive removeClosedConnection: connection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendIgnoresClosedPeerError [
 	
 	| wasSent |
@@ -265,7 +266,7 @@ BasysRemotePeerTests >> testTryingObjectSendIgnoresClosedPeerError [
 	peer should receive sendObject: #object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendIgnoresConnectionTimeout [
 	
 	| wasSent |
@@ -278,7 +279,7 @@ BasysRemotePeerTests >> testTryingObjectSendIgnoresConnectionTimeout [
 	peer should receive sendObject: #object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendIgnoresIdentificationError [
 	
 	| wasSent |
@@ -291,7 +292,7 @@ BasysRemotePeerTests >> testTryingObjectSendIgnoresIdentificationError [
 	peer should receive sendObject: #object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendIgnoresNoConnectionError [
 	
 	| wasSent |
@@ -304,7 +305,7 @@ BasysRemotePeerTests >> testTryingObjectSendIgnoresNoConnectionError [
 	peer should receive sendObject: #object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendShouldSignalUnexpectedProblems [
 	
 	| unexpectedProblem |
@@ -315,7 +316,7 @@ BasysRemotePeerTests >> testTryingObjectSendShouldSignalUnexpectedProblems [
 	[peer trySendObjectIfConnected: #object] should raise: unexpectedProblem
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendWhenNoConnectionAvailable [
 	
 	| wasSent |
@@ -327,7 +328,7 @@ BasysRemotePeerTests >> testTryingObjectSendWhenNoConnectionAvailable [
 	peer should not receive sendObject: Any
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testTryingObjectSendWhenThereIsAvailableConnection [
 	
 	| wasSent |
@@ -340,7 +341,7 @@ BasysRemotePeerTests >> testTryingObjectSendWhenThereIsAvailableConnection [
 	peer should receive sendObject: #object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysRemotePeerTests >> testWaitingConnection [
 
 	| pool |

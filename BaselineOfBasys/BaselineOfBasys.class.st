@@ -1,10 +1,11 @@
 Class {
-	#name : #BaselineOfBasys,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfBasys
+	#name : 'BaselineOfBasys',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfBasys',
+	#package : 'BaselineOfBasys'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfBasys >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
@@ -26,7 +27,7 @@ BaselineOfBasys >> baseline: spec [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfBasys >> projectClass [
 	^ [ self class environment at: #MetacelloCypressBaselineProject ]
 		on: NotFound

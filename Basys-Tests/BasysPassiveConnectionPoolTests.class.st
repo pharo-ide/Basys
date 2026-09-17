@@ -1,15 +1,16 @@
 Class {
-	#name : #BasysPassiveConnectionPoolTests,
-	#superclass : #BasysOpenedConnectionPoolTestCase,
-	#category : #'Basys-Tests'
+	#name : 'BasysPassiveConnectionPoolTests',
+	#superclass : 'BasysOpenedConnectionPoolTestCase',
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 BasysPassiveConnectionPoolTests >> createConnectionPool [
 	^BasysPassiveConnectionPool of: remotePeer
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testAllowsToWaitConnectionWhenNothingExists [
 	| connection done |
 	connection := Mock new.
@@ -22,7 +23,7 @@ BasysPassiveConnectionPoolTests >> testAllowsToWaitConnectionWhenNothingExists [
 	connection should receive beOpened
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testDoesNotLockWhenFailsToAllocateConnection [
 	| process |
 
@@ -33,7 +34,7 @@ BasysPassiveConnectionPoolTests >> testDoesNotLockWhenFailsToAllocateConnection 
 	[connectionPool allocateConnection] should raise: BasysNoConnection 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenAllConnectionsAreInvalid [
 
 	| invalidConnection |
@@ -44,7 +45,7 @@ BasysPassiveConnectionPoolTests >> testFailsAllocationWhenAllConnectionsAreInval
 	[connectionPool allocateConnection] should raise: BasysNoConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenClearHappensDuringWait [
 	| busyConnection  error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -63,7 +64,7 @@ BasysPassiveConnectionPoolTests >> testFailsAllocationWhenClearHappensDuringWait
 	error should beInstanceOf: BasysNoConnection 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenMigrationHappensDuringWait [
 	| busyConnection  error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -80,13 +81,13 @@ BasysPassiveConnectionPoolTests >> testFailsAllocationWhenMigrationHappensDuring
 	error should beInstanceOf: BasysNoConnection 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenNoConnectionExists [
 
 	[connectionPool allocateConnection] should raise: BasysNoConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenWaitingCompletesByOnlyConnectionRemovalAsClosed [
 	| busyConnection  error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -103,7 +104,7 @@ BasysPassiveConnectionPoolTests >> testFailsAllocationWhenWaitingCompletesByOnly
 	error should beInstanceOf: BasysNoConnection 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsAllocationWhenWaitingCompletesWithInvalidFreeConnection [
 	| busyConnection  error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -122,7 +123,7 @@ BasysPassiveConnectionPoolTests >> testFailsAllocationWhenWaitingCompletesWithIn
 	error should beInstanceOf: BasysNoConnection 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testFailsWhenAllBusyConnectionsBecomeInvalidDuringAllocationWait [
 	| busyConnection error process |
 	remotePeer stub maxConnections willReturn: 1.
@@ -139,13 +140,13 @@ BasysPassiveConnectionPoolTests >> testFailsWhenAllBusyConnectionsBecomeInvalidD
 	error should beInstanceOf: BasysNoConnection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testIsNotActive [ 
 
 	connectionPool should not be isActive
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 BasysPassiveConnectionPoolTests >> testIsPassive [ 
 
 	connectionPool should be isPassive

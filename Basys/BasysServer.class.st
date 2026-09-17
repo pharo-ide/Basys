@@ -29,39 +29,40 @@ Internal Representation and Key Implementation Points.
 	network:		<BasysNetwork>
 "
 Class {
-	#name : #BasysServer,
-	#superclass : #TCPServer,
+	#name : 'BasysServer',
+	#superclass : 'TCPServer',
 	#instVars : [
 		'network'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 BasysServer class >> for: aBasysNetwork [
 
 	^self new
 		network: aBasysNetwork
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 BasysServer class >> for: aBasysNetwork on: portNumber [
 
 	^(self on: portNumber)
 		network: aBasysNetwork
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysServer >> network [
 	^ network
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysServer >> network: aBasysNetwork [
 	network := aBasysNetwork
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysServer >> processNewConnection: clientSocket [
 
 	| newPeer |

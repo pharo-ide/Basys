@@ -1,24 +1,25 @@
 Class {
-	#name : #BasysConnectionPoolTestCase,
-	#superclass : #TestCase,
+	#name : 'BasysConnectionPoolTestCase',
+	#superclass : 'TestCase',
 	#instVars : [
 		'remotePeer',
 		'connectionPool'
 	],
-	#category : #'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysConnectionPoolTestCase class >> isAbstract [ 	
 	^self = BasysConnectionPoolTestCase 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysConnectionPoolTestCase >> createConnectionPool [
 	self subclassResponsibility 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysConnectionPoolTestCase >> setUp [
 	super setUp.
 	

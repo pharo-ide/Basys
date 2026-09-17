@@ -8,44 +8,45 @@ My instances are normally created during remote peer #close operation where curr
 	pool close
 "
 Class {
-	#name : #BasysClosedConnectionPool,
-	#superclass : #BasysConnectionPool,
-	#category : #Basys
+	#name : 'BasysClosedConnectionPool',
+	#superclass : 'BasysConnectionPool',
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysClosedConnectionPool >> allowNewConnection [ 
 	BasysRemotePeerClosed signal 	
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysClosedConnectionPool >> beActive [
 
 	BasysRemotePeerClosed signal
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysClosedConnectionPool >> bePassive [
 
 	BasysRemotePeerClosed signal
 ]
 
-{ #category : #controlling }
+{ #category : 'controlling' }
 BasysClosedConnectionPool >> checkConnectivity [
 	BasysRemotePeerClosed signal
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysClosedConnectionPool >> isActive [ 
 	^false
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysClosedConnectionPool >> isClosed [
 	^true
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysClosedConnectionPool >> isPassive [ 
 	^false
 ]

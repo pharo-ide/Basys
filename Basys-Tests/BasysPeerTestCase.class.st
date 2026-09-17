@@ -1,24 +1,25 @@
 Class {
-	#name : #BasysPeerTestCase,
-	#superclass : #TestCase,
+	#name : 'BasysPeerTestCase',
+	#superclass : 'TestCase',
 	#instVars : [
 		'peer',
 		'network'
 	],
-	#category : 'Basys-Tests'
+	#category : 'Basys-Tests',
+	#package : 'Basys-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysPeerTestCase class >> isAbstract [
 	^self == BasysPeerTestCase 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysPeerTestCase >> peerClass [
 	self subclassResponsibility 
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 BasysPeerTestCase >> setUp [
 
 	super setUp.

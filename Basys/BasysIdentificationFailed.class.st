@@ -3,12 +3,13 @@ I represent a failure when new connection was not able to identify remote peer w
 - a peer should not change an id when the peer was already identified
 "
 Class {
-	#name : #BasysIdentificationFailed,
-	#superclass : #Error,
-	#category : #Basys
+	#name : 'BasysIdentificationFailed',
+	#superclass : 'Error',
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BasysIdentificationFailed >> initialize [
 	super initialize.
 	

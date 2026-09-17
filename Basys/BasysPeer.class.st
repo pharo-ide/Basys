@@ -8,48 +8,49 @@ Internal Representation and Key Implementation Points.
 	network:		<BasysNetwork>
 "
 Class {
-	#name : #BasysPeer,
-	#superclass : #Object,
+	#name : 'BasysPeer',
+	#superclass : 'Object',
 	#instVars : [
 		'network',
 		'id'
 	],
-	#category : #Basys
+	#category : 'Basys',
+	#package : 'Basys'
 }
 
-{ #category : #'instance variables' }
+{ #category : 'instance variables' }
 BasysPeer class >> inside: aNetwork [
 
 	^self new 
 		network: aNetwork
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeer >> id [
 	^ id
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeer >> id: anObject [
 	id := anObject
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BasysPeer >> isConnected [ 
 	self subclassResponsibility 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeer >> network [
 	^ network
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BasysPeer >> network: anObject [
 	network := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 BasysPeer >> printOn: aStream [
 
 	super printOn: aStream.
